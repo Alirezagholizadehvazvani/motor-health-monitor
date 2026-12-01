@@ -2,7 +2,9 @@
 
 Software system for monitoring 3-phase induction motors, focused on two common and expensive failure modes in industrial pumps: phase imbalance / single-phasing and dry-running.
 
-This repository contains Stage A of the project — a complete software simulation with a clean architecture. The next stage will move the same logic onto real ESP32 hardware with current sensors.
+This repository contains Stage A of the project: the software simulation and hardware abstraction. Stage B, the ESP32 hardware build with real current and voltage sensing, is in [industrial-motor-monitor](https://github.com/Alirezagholizadehvazvani/industrial-motor-monitor).
+
+The full project was developed further than what is published here. Only the parts permitted for public release are included in these two repositories.
 
 ## Why this project
 
@@ -35,20 +37,20 @@ Everything above the interface (RMS calculation, fault detection, future MQTT pu
 
 This approach lets me develop and test the core logic properly before hardware is available.
 
-## Current Status (Stage A)
+## Status
 
-**Completed:**
+Stage A is complete and is no longer developed in this repository.
+
+**Stage A (this repository):**
 - Hardware abstraction interface (`ICurrentSensor`)
 - Simulated current sensor with realistic scenarios (normal, phase loss, imbalance, dry-run)
 - Single-phase reading verified end-to-end
 - Basic project structure with PlatformIO
 
-**In progress / next:**
-- Full RMS current calculation
-- Multi-phase fault detection logic
-- MQTT publishing
-- Simple dashboard
-- Stage B: real SCT-013 sensors on ESP32
+**Continued in Stage B ([industrial-motor-monitor](https://github.com/Alirezagholizadehvazvani/industrial-motor-monitor)):**
+- RMS current calculation on three phases
+- Multi-phase fault detection and trip logic
+- Real SCT-013 sensors on ESP32
 
 ## How to run the simulation
 
@@ -63,11 +65,10 @@ pio run -e native
 
 ## Design notes
 
-I deliberately started with a pure software simulation. The goal was to get the detection logic and architecture right first, without depending on hardware availability. This is the same approach used in many real embedded teams — software should not sit idle waiting for boards.
+I deliberately started with a pure software simulation. The goal was to get the detection logic and architecture right first, without depending on hardware availability. This is the same approach used in many real embedded teams: software should not sit idle waiting for boards.
 
-The next phase will replace the simulated sensor with real current clamp readings while keeping the rest of the code unchanged.
+Stage B moved this design onto an ESP32 with SCT-013 current transformers; see [industrial-motor-monitor](https://github.com/Alirezagholizadehvazvani/industrial-motor-monitor).
 
 ## License
 
 MIT
-```
